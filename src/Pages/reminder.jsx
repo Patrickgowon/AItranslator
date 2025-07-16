@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FiBell, FiPlus, FiTrash2, FiEdit, FiCalendar, FiDollarSign, FiRepeat, FiUsers, FiWifi, FiDroplet, FiZap } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
+import Userdashheader from '../component/userdashheader';
 
 const ReminderPage = () => {
   // Sample Naija reminders data
@@ -117,7 +118,12 @@ const ReminderPage = () => {
   };
 
   return (
-    <div className=" mx-auto p-4">
+      <div className='mt-16 dark:bg-gray-900 dark:text-white'>
+        <div className='absolute left-0'>
+        <Userdashheader />
+        </div>
+      <div className=" mx-auto p-4">
+      
       {/* Header */}
       <div className="flex justify-between items-center mb-6">
         <div>
@@ -137,15 +143,15 @@ const ReminderPage = () => {
       <div className="space-y-4">
         {reminders.length > 0 ? (
           reminders.map(reminder => (
-            <div key={reminder.id} className={`bg-white p-4 rounded-sm shadow-sm border-l-4 ${
-              reminder.type === 'bill' ? 'border-red-500' : 
+            <div key={reminder.id} className={`bg-white dark:bg-gray-800 dark:text-white p-4 rounded-sm shadow-sm border-l-4 ${
+              reminder.type === 'bill' ? 'border-red-500 ' : 
               reminder.type === 'group' ? 'border-blue-500' : 'border-green-500'
             }`}>
               <div className="flex justify-between items-start">
                 <div className="flex items-start gap-3">
                   <div className={`p-2 rounded-full mt-1 ${
-                    reminder.type === 'bill' ? 'bg-red-100 text-red-600' : 
-                    reminder.type === 'group' ? 'bg-blue-100 text-blue-600' : 'bg-green-100 text-green-600'
+                    reminder.type === 'bill' ? 'bg-red-100 dark:bg-gray-900 dark:text-white text-red-600' : 
+                    reminder.type === 'group' ? 'bg-blue-100 dark:bg-gray-900 dark:text-white text-blue-600' : 'bg-green-100 dark:bg-gray-900 dark:text-white text-green-600'
                   }`}>
                     {reminder.type === 'bill' ? getCategoryIcon(reminder.category) : 
                      reminder.type === 'group' ? <FiUsers /> : <FiDollarSign />}
@@ -179,18 +185,18 @@ const ReminderPage = () => {
                   <button 
                     onClick={() => toggleReminder(reminder.id)}
                     className={`p-2 rounded-lg ${
-                      reminder.enabled ? 'bg-green-100 text-green-600' : 'bg-gray-100 text-gray-600'
+                      reminder.enabled ? 'bg-green-100 dark:bg-gray-900 dark:text-white text-green-600' : 'bg-gray-100 text-gray-600'
                     }`}
                     title={reminder.enabled ? 'Disable' : 'Enable'}
                   >
                     <FiBell />
                   </button>
-                  <button className="p-2 rounded-lg bg-blue-100 text-blue-600" title="Edit">
+                  <button className="p-2 rounded-lg bg-blue-100 dark:bg-gray-900 dark:text-white text-blue-600" title="Edit">
                     <FiEdit />
                   </button>
                   <button 
                     onClick={() => deleteReminder(reminder.id)}
-                    className="p-2 rounded-lg bg-red-100 text-red-600" 
+                    className="p-2 rounded-lg bg-red-100 dark:bg-gray-900 dark:text-white text-red-600" 
                     title="Delete"
                   >
                     <FiTrash2 />
@@ -201,15 +207,15 @@ const ReminderPage = () => {
               {/* Action Buttons */}
               <div className="flex flex-wrap gap-2 mt-4">
                 {reminder.ussdCode && (
-                  <button className="bg-green-600 text-white px-3 py-1.5 rounded-lg text-sm flex items-center gap-1">
+                  <button className="bg-green-600 dark:bg-gray-900 dark:text-white text-white px-3 py-1.5 rounded-lg text-sm flex items-center gap-1">
                     <span>Pay Now: {reminder.ussdCode}</span>
                   </button>
                 )}
-                <button className="bg-purple-100 text-purple-600 px-3 py-1.5 rounded-lg text-sm flex items-center gap-1">
+                <button className="bg-purple-100 dark:bg-gray-900 dark:text-white text-purple-600 px-3 py-1.5 rounded-lg text-sm flex items-center gap-1">
                   <FiCalendar />
                   <span>Snooze (1 Day)</span>
                 </button>
-                <button className="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-sm flex items-center gap-1">
+                <button className="bg-gray-100 dark:bg-gray-900 dark:text-white text-gray-600 px-3 py-1.5 rounded-lg text-sm flex items-center gap-1">
                   <FaWhatsapp className="text-green-500" />
                   <span>Share on WhatsApp</span>
                 </button>
@@ -217,7 +223,7 @@ const ReminderPage = () => {
             </div>
           ))
         ) : (
-          <div className="text-center py-12 bg-white rounded-xl shadow-sm">
+          <div className="text-center py-12 bg-white dark:bg-gray-900 dark:text-white rounded-xl shadow-sm">
             <FiBell className="mx-auto text-4xl text-gray-300 mb-4" />
             <h3 className="text-lg font-medium text-gray-700">No reminders set</h3>
             <p className="text-gray-500 mt-1">Add your first reminder to get started</p>
@@ -235,7 +241,7 @@ const ReminderPage = () => {
       {/* Add Reminder Modal */}
       {showAddModal && (
         <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-xl w-full max-w-md p-6">
+          <div className="bg-white dark:bg-gray-800 dark:text-white rounded-xl w-full max-w-md p-6">
             <h2 className="text-xl font-bold mb-4">Add New Reminder</h2>
             
             <div className="space-y-4">
@@ -245,18 +251,18 @@ const ReminderPage = () => {
                   type="text"
                   value={newReminder.title}
                   onChange={(e) => setNewReminder({...newReminder, title: e.target.value})}
-                  className="w-full p-2 border border-gray-300 rounded-lg"
+                  className="dark:bg-gray-900 dark:text-white w-full p-2 border border-gray-300 rounded-lg"
                   placeholder="e.g. PHCN Light Bill"
                 />
               </div>
               
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Type</label>
+                  <label className=" block text-sm font-medium text-gray-700 mb-1">Type</label>
                   <select
                     value={newReminder.type}
                     onChange={(e) => setNewReminder({...newReminder, type: e.target.value})}
-                    className="w-full p-2 border border-gray-300 rounded-lg"
+                    className="dark:bg-gray-900 dark:text-white w-full p-2 border border-gray-300 rounded-lg"
                   >
                     <option value="bill">Bill Payment</option>
                     <option value="savings">Savings</option>
@@ -270,7 +276,7 @@ const ReminderPage = () => {
                     <select
                       value={newReminder.category}
                       onChange={(e) => setNewReminder({...newReminder, category: e.target.value})}
-                      className="w-full p-2 border border-gray-300 rounded-lg"
+                      className="dark:bg-gray-900 dark:text-white w-full p-2 border border-gray-300 rounded-lg"
                     >
                       <option value="light">Light (PHCN)</option>
                       <option value="water">Water Bill</option>
@@ -287,7 +293,7 @@ const ReminderPage = () => {
                   type="number"
                   value={newReminder.amount}
                   onChange={(e) => setNewReminder({...newReminder, amount: e.target.value})}
-                  className="w-full p-2 border border-gray-300 rounded-lg"
+                  className="dark:bg-gray-900 dark:text-white w-full p-2 border border-gray-300 rounded-lg"
                   placeholder="10000"
                 />
               </div>
@@ -299,7 +305,7 @@ const ReminderPage = () => {
                     type="date"
                     value={newReminder.date}
                     onChange={(e) => setNewReminder({...newReminder, date: e.target.value})}
-                    className="w-full p-2 border border-gray-300 rounded-lg"
+                    className="dark:bg-gray-900 dark:text-white w-full p-2 border border-gray-300 rounded-lg"
                   />
                 </div>
                 <div>
@@ -308,7 +314,7 @@ const ReminderPage = () => {
                     type="time"
                     value={newReminder.time}
                     onChange={(e) => setNewReminder({...newReminder, time: e.target.value})}
-                    className="w-full p-2 border border-gray-300 rounded-lg"
+                    className="dark:bg-gray-900 dark:text-white w-full p-2 border border-gray-300 rounded-lg"
                   />
                 </div>
               </div>
@@ -318,7 +324,7 @@ const ReminderPage = () => {
                 <select
                   value={newReminder.repeat}
                   onChange={(e) => setNewReminder({...newReminder, repeat: e.target.value})}
-                  className="w-full p-2 border border-gray-300 rounded-lg"
+                  className="dark:bg-gray-900 dark:text-white w-full p-2 border border-gray-300 rounded-lg"
                 >
                   <option value="none">One Time</option>
                   <option value="daily">Every Day</option>
@@ -353,7 +359,7 @@ const ReminderPage = () => {
               </button>
               <button
                 onClick={handleAddReminder}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg"
+                className="px-4 py-2 dark:bg-gray-900 dark:text-white bg-green-600 text-white rounded-lg"
               >
                 Save Reminder
               </button>
@@ -362,6 +368,7 @@ const ReminderPage = () => {
         </div>
       )}
     </div>
+      </div>
   );
 };
 

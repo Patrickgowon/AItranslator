@@ -41,18 +41,18 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="mt-10 min-h-screen bg-gray-50 flex justify-center py-12 px-4">
+    <div className="dark:bg-gray-900 dark:text-white mt-10 min-h-screen bg-gray-50 flex justify-center py-12 px-4">
       <Header />
       <div className="max-w-md mx-auto w-full">
         <div className="text-center mb-8">
-          <div className="mx-auto w-16 h-16 bg-green-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mb-3">
+          <div className="mx-auto w-16 h-16 dark:bg-gray-800 dark:text-white bg-green-600 rounded-full flex items-center justify-center text-white text-2xl font-bold mb-3">
             ₦
           </div>
           <h1 className="text-3xl font-bold text-gray-900">Welcome Back</h1>
           <p className="text-gray-600">Sign in to your SaveAMilli account</p>
         </div>
 
-        <div className="bg-white py-6 px-6 rounded-xl shadow-sm">
+        <div className="bg-white dark:bg-gray-800 dark:text-white py-6 px-6 rounded-xl shadow-sm">
           <div className="flex border-b border-gray-200 mb-6">
             <button
               onClick={() => setLoginMethod('phone')}
@@ -89,7 +89,7 @@ const LoginPage = () => {
                     onChange={handleChange}
                     required
                     maxLength={11}
-                    className="pl-14 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                    className="dark:bg-gray-900 dark:text-white pl-14 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                     placeholder="Phone Number"
                   />
                 </div>
@@ -107,7 +107,7 @@ const LoginPage = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                    className="dark:bg-gray-900 dark:text-white pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                     placeholder="joseph@example.com"
                   />
                 </div>
@@ -127,13 +127,13 @@ const LoginPage = () => {
                   onChange={handleChange}
                   required
                   minLength={8}
-                  className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                  className="dark:bg-gray-900 dark:text-white pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                   placeholder="Enter your password"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute inset-y-0 right-0 pr-3 flex items-center"
+                  className=" absolute inset-y-0 right-0 pr-3 flex items-center"
                 >
                   {showPassword ? <FiEyeOff className="text-gray-400" /> : <FiEye className="text-gray-400" />}
                 </button>
@@ -150,7 +150,7 @@ const LoginPage = () => {
                   type="checkbox"
                   checked={rememberMe}
                   onChange={() => setRememberMe(!rememberMe)}
-                  className="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
+                  className="dark:bg-gray-900 dark:text-white h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded"
                 />
                 <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700">
                   Remember me
@@ -165,7 +165,7 @@ const LoginPage = () => {
 
             <button
               type="submit"
-              className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+              className="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-green-600 dark:bg-gray-900 dark:text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
             >
               Sign In <FiArrowRight className="ml-2" />
             </button>

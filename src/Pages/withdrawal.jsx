@@ -47,7 +47,7 @@ const WithdrawalPage = () => {
   };
 
   return (
-    <div className=" mx-auto p-3">
+    <div className=" mx-auto p-3  dark:bg-gray-900 dark:text-white">
       {/* Header */}
       <div className="text-center mb-6">
         <h1 className="text-2xl font-bold text-green-600 mb-2">Withdraw Money</h1>
@@ -89,7 +89,7 @@ const WithdrawalPage = () => {
 
       {/* Success Message */}
       {success && (
-        <div className="bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-6 flex items-start">
+        <div className=" dark:bg-gray-900 dark:text-white bg-green-50 border border-green-200 text-green-700 p-4 rounded-lg mb-6 flex items-start">
           <FiCheck className="text-green-500 mr-2 mt-0.5 flex-shrink-0" />
           <div>
             <h3 className="font-bold">Withdrawal Successful!</h3>
@@ -99,7 +99,7 @@ const WithdrawalPage = () => {
       )}
 
       {/* Withdrawal Form */}
-      <form onSubmit={handleWithdrawal} className="bg-white p-5 rounded-xl shadow-sm">
+      <form onSubmit={handleWithdrawal} className=" dark:bg-gray-800  dark:text-white bg-white p-5 rounded-xl shadow-sm">
         {/* Amount Input */}
         <div className="mb-6">
           <label className="block text-sm font-medium text-gray-700 mb-1">Amount to Withdraw (₦)</label>
@@ -112,7 +112,7 @@ const WithdrawalPage = () => {
               value={amount}
               onChange={(e) => setAmount(formatAmount(e.target.value))}
               placeholder="5,000"
-              className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+              className=" dark:bg-gray-900 dark:text-white pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
               required
             />
           </div>
@@ -128,7 +128,7 @@ const WithdrawalPage = () => {
                 <select
                   value={bankDetails.bankName}
                   onChange={(e) => setBankDetails({...bankDetails, bankName: e.target.value})}
-                  className="appearance-none w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 pr-10"
+                  className=" dark:bg-gray-900 dark:text-white appearance-none w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 pr-10"
                   required
                 >
                   <option disabled>Select Bank</option>
@@ -150,7 +150,7 @@ const WithdrawalPage = () => {
                   setBankDetails({...bankDetails, accountNumber: value});
                 }}
                 placeholder="1234567890"
-                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                className=" dark:bg-gray-900 dark:text-white w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                 required
               />
             </div>
@@ -162,7 +162,7 @@ const WithdrawalPage = () => {
                 value={bankDetails.accountName}
                 onChange={(e) => setBankDetails({...bankDetails, accountName: e.target.value})}
                 placeholder="Tunde Adeleke"
-                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                className=" dark:bg-gray-900 dark:text-white w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                 required
                 readOnly={bankDetails.accountNumber.length === 10}
               />
@@ -190,13 +190,13 @@ const WithdrawalPage = () => {
                     setPhoneNumber(value.replace(/^(\d{0,3})(\d{0,3})(\d{0,4}).*/, '$1 $2 $3').trim());
                   }}
                   placeholder="812 345 6789"
-                  className="pl-14 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                  className=" dark:bg-gray-900 dark:text-white pl-14 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                   required
                 />
               </div>
             </div>
 
-            <div className="bg-yellow-50 border border-yellow-200 text-yellow-700 p-3 rounded-lg flex items-start">
+            <div className=" dark:bg-gray-900 dark:text-white bg-yellow-50 border border-yellow-200 text-yellow-700 p-3 rounded-lg flex items-start">
               <FiAlertCircle className="text-yellow-500 mr-2 mt-0.5 flex-shrink-0" />
               <p className="text-sm">USSD withdrawals arrive instantly but have a ₦50,000 daily limit.</p>
             </div>
@@ -213,12 +213,12 @@ const WithdrawalPage = () => {
                 value={cryptoWallet}
                 onChange={(e) => setCryptoWallet(e.target.value)}
                 placeholder="0x71C7656EC7ab88b098defB751B7401B5f6d8976F"
-                className="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 font-mono text-sm"
+                className=" dark:bg-gray-900 dark:text-white w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 font-mono text-sm"
                 required
               />
             </div>
 
-            <div className="bg-purple-50 border border-purple-200 text-green-700 p-3 rounded-lg flex items-start">
+            <div className=" dark:bg-gray-900 dark:text-white bg-purple-50 border border-purple-200 text-green-700 p-3 rounded-lg flex items-start">
               <FiAlertCircle className="text-green-500 mr-2 mt-0.5 flex-shrink-0" />
               <div>
                 <p className="text-sm font-medium mb-1">Crypto withdrawals take 1-3 hours to process</p>
@@ -242,7 +242,7 @@ const WithdrawalPage = () => {
         <button
           type="submit"
           disabled={isSubmitting}
-          className={`w-full py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 ${
+          className={`w-full py-3 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white ring-1 ring-gray-200 dark:bg-gray-900 dark:text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 ${
             isSubmitting ? 'opacity-70 cursor-not-allowed' : ''
           }`}
         >

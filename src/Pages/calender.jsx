@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FiChevronLeft, FiChevronRight, FiPlus, FiDollarSign, FiTarget, FiPieChart } from 'react-icons/fi';
+import Userdashheader from '../component/userdashheader';
 
 const CalendarPage = () => {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -105,7 +106,14 @@ const CalendarPage = () => {
   );
 
   return (
-    <div className="max-w-6xl mx-auto sm:p-4 p-3  ">
+    <div className='mt-16 dark:bg-gray-900 dark:text-white'>
+        
+        <div className='absolute left-0 '>
+        <Userdashheader />
+        </div>
+      
+      <div className="max-w-6xl mx-auto sm:p-4  p-3 ">
+      
       {/* Calendar Header */}
       <div className="flex justify-between items-center mb-6 overflow-x-scroll">
         <div className="flex items-center space-x-4">
@@ -133,7 +141,7 @@ const CalendarPage = () => {
         <div className="flex items-center space-x-4">
           <button 
             onClick={() => changeMonth(-1)}
-            className="p-2 rounded-full hover:bg-gray-100"
+            className="p-2 rounded-full hover:bg-gray-100 "
           >
             <FiChevronLeft className="text-gray-600" />
           </button>
@@ -154,7 +162,7 @@ const CalendarPage = () => {
       </div>
 
       {/* Calendar Grid */}
-      <div className="grid grid-cols-7 gap-0 mb-8">
+      <div className="grid grid-cols-7 gap-0 mb-8  dark:bg-gray-800 dark:text-white">
         {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
           <div key={day} className="text-center font-medium text-gray-500 py-2">
             {day}
@@ -166,7 +174,7 @@ const CalendarPage = () => {
       {/* Selected Date Details */}
       <div className="grid md:grid-cols-3 gap-6 ">
         {/* Transactions */}
-        <div className="bg-white p-6 rounded-xl shadow-sm">
+        <div className="bg-white p-6 rounded-xl shadow-sm dark:bg-gray-800 dark:text-white">
           <div className="flex justify-between items-center mb-4">
             <h3 className="font-bold text-lg">Transactions</h3>
             <p className="text-sm text-gray-500">
@@ -206,14 +214,14 @@ const CalendarPage = () => {
         </div>
 
         {/* Savings Goals */}
-        <div className="bg-white p-6 rounded-xl shadow-sm">
+        <div className="bg-white p-6 rounded-xl shadow-sm dark:bg-gray-800 dark:text-white">
           <div className="flex justify-between items-center mb-4">
             <h3 className="font-bold text-lg">Savings Goals</h3>
             <button className="text-purple-600 text-sm font-medium">Add Goal</button>
           </div>
           
           {selectedDateGoals.length > 0 ? (
-            <div className="space-y-4">
+            <div className="space-y-4 ">
               {selectedDateGoals.map(goal => (
                 <div key={goal.id} className="border border-gray-200 rounded-lg p-4">
                   <div className="flex justify-between mb-2">
@@ -242,10 +250,10 @@ const CalendarPage = () => {
         </div>
 
         {/* Stats Summary */}
-        <div className="bg-white p-6 rounded-xl shadow-sm">
+        <div className="bg-white p-6 rounded-xl shadow-sm dark:bg-gray-800 dark:text-white">
           <h3 className="font-bold text-lg mb-4">Daily Summary</h3>
           <div className="space-y-4">
-            <div className="bg-purple-50 p-4 rounded-lg">
+            <div className="bg-purple-50 p-4 rounded-lg dark:bg-gray-900 dark:text-white">
               <div className="flex justify-between items-center mb-1">
                 <p className="text-sm text-purple-700">Net Flow</p>
                 <FiPieChart className="text-purple-600" />
@@ -261,7 +269,7 @@ const CalendarPage = () => {
             </div>
             
             <div className="grid grid-cols-2 gap-3">
-              <div className="bg-green-50 p-3 rounded-lg">
+              <div className="bg-green-50 p-3 rounded-lg dark:bg-gray-900 dark:text-white">
                 <p className="text-xs text-green-600 mb-1">Income</p>
                 <p className="font-medium">
                   +₦{selectedDateTransactions
@@ -271,7 +279,7 @@ const CalendarPage = () => {
                 </p>
               </div>
               
-              <div className="bg-red-50 p-3 rounded-lg">
+              <div className="bg-red-50 p-3 rounded-lg dark:bg-gray-900 dark:text-white">
                 <p className="text-xs text-red-600 mb-1">Expenses</p>
                 <p className="font-medium">
                   -₦{selectedDateTransactions
@@ -302,6 +310,8 @@ const CalendarPage = () => {
           </div>
         </div>
       </div>
+    </div>
+
     </div>
   );
 };

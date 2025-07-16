@@ -9,6 +9,7 @@ import SecurityPage from "./security";
 import SettingsPage from "./setting";
 import Header from "../component/header";
 import ReferralPage from "./refferal";
+import Userdashheader from "../component/userdashheader";
 
 const savingsData = [ { name: "Jan", savings: 30000 }, 
     { name: "Feb", savings: 20000 }, { name: "Mar", savings: 40000 }, 
@@ -27,9 +28,9 @@ const COLORS = ["#10B981", "#3B82F6", "#F59E0B", "#EF4444"];
  const UserDashboard = () =>{ 
     const [data, setData] = useState(1)
     return ( 
-    <div className="mt-[4rem] flex  bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white"> 
-        <Header/>
-    <aside className="fixed h-[100vh]  w-64 bg-white dark:bg-gray-800 p-6 shadow-xl space-y-8 hidden md:block"> 
+    <div className=" flex  bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-white"> 
+        <Userdashheader/>
+    <aside className="fixed h-[100vh]  w-64 bg-white mt-[4.5rem] dark:bg-gray-800 p-6 shadow-xl space-y-8 hidden md:block"> 
         <h2 className="text-sm  mb-4">patrickgowon@gmail.com</h2> 
         <nav className="space-y-4"> 
             <Link onClick={() => setData(1)} className="flex items-center gap-3 hover:text-green-600"><ChartIcon /> Overview</Link>
@@ -39,10 +40,10 @@ const COLORS = ["#10B981", "#3B82F6", "#F59E0B", "#EF4444"];
             <Link onClick={() => setData(4)} className="flex items-center gap-3 hover:text-green-600"><Bell /> Reminders</Link> 
             <Link onClick={() => setData(5)} className="flex items-center gap-3 hover:text-green-600"><Shield /> Security</Link> 
             <Link onClick={() => setData(6)} className="flex items-center gap-3 hover:text-green-600"><Settings /> Settings</Link> 
-            <Link onClick={() => setData(7)} className="flex items-center gap-3 hover:text-green-600"><LogOut /> Logout</Link>
+            <Link to={'/login'} className="flex items-center gap-3 hover:text-green-600"><LogOut /> Logout</Link>
         </nav>
      </aside>   
-    <main className={ `${data == 1 ?"" : "hidden"}  lg:pl-[17rem] pl-3 pr-3 flex-1  md:p-10 space-y-10 `}>
+    <main className={ `${data == 1 ?"" : "hidden"}  lg:pl-[17rem] pl-3 pr-3 flex-1  mt-16 md:p-10 space-y-10 `}>
     <header className="flex justify-between items-center">
       <h1 className="text-3xl font-bold">Dashboard</h1>
       <button className="bg-green-600 text-white p-2 rounded-full"><Sun /></button>
@@ -101,7 +102,7 @@ const COLORS = ["#10B981", "#3B82F6", "#F59E0B", "#EF4444"];
       <div className="bg-red-100 dark:bg-red-900 p-4 rounded-xl">🔐 Security: 2FA Enabled</div>
     </section>
   </main>
-    <section className={ `${data == 1 ? 'hidden' : ''} w-full lg:pl-[15.5rem] pl-0`}>
+    <section className={ `${data == 1 ? 'hidden' : ''} w-full lg:pl-[15.5rem] pl-0 mt-0 `}>
         {data == 2 && <WalletPage/>}
         {data == 3 && <CalendarPage/>}
         {data == 4 && <ReminderPage/>}

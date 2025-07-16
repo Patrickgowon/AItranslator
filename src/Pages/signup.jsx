@@ -71,7 +71,7 @@ const SignUpPage = () => {
           {[1, 2, 3].map((step) => (
             <div key={step} className="flex flex-col items-center">
               <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
-                currentStep >= step ? 'bg-green-600 text-white' : 'bg-gray-200 text-gray-600'
+                currentStep >= step ? 'bg-green-600 dark:bg-gray-800 dark:text-white text-white' : 'bg-gray-200 text-gray-600'
               }`}>
                 {step}
               </div>
@@ -87,7 +87,7 @@ const SignUpPage = () => {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="bg-white p-6 rounded-xl shadow-sm  text-gray-900 dark:bg-gray-900 dark:text-white transition-colors duration-300">
+        <form onSubmit={handleSubmit} className="bg-white  p-6 rounded-xl shadow-sm  text-gray-900 dark:bg-gray-800 dark:text-white transition-colors duration-300">
           {/* Step 1: Basic Info */}
           {currentStep === 1 && (
             <div className="space-y-4">
@@ -103,7 +103,7 @@ const SignUpPage = () => {
                     value={formData.fullName}
                     onChange={handleChange}
                     required
-                    className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                    className="dark:bg-gray-900 dark:text-white pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                     placeholder="FullName"
                   />
                 </div>
@@ -121,7 +121,7 @@ const SignUpPage = () => {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                    className="dark:bg-gray-900 dark:text-white pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                     placeholder="Email"
                   />
                 </div>
@@ -131,7 +131,7 @@ const SignUpPage = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <FiPhone className="text-gray-400" />
+                    <FiPhone className=" text-gray-400" />
                   </div>
                   <input
                     type="tel"
@@ -140,7 +140,7 @@ const SignUpPage = () => {
                     onChange={handleChange}
                     required
                     maxLength={11}
-                    className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                    className="dark:bg-gray-900 dark:text-white pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                     placeholder="PhoneNumber"
                   />
                 </div>
@@ -165,7 +165,7 @@ const SignUpPage = () => {
                     onChange={handleChange}
                     required
                     minLength={8}
-                    className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                    className="dark:bg-gray-900 dark:text-white pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500  focus:border-green-500"
                     placeholder="••••••••"
                   />
                   <button
@@ -191,7 +191,7 @@ const SignUpPage = () => {
                     value={formData.confirmPassword}
                     onChange={handleChange}
                     required
-                    className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                    className="dark:bg-gray-900 dark:text-white pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                     placeholder="••••••••"
                   />
                 </div>
@@ -206,7 +206,7 @@ const SignUpPage = () => {
                     checked={acceptTerms}
                     onChange={(e) => setAcceptTerms(e.target.checked)}
                     required
-                    className="focus:ring-green-500 h-4 w-4 text-green-600 border-gray-300 rounded"
+                    className="dark:bg-gray-900 dark:text-white focus:ring-green-500 h-4 w-4 text-green-600 border-gray-300 rounded"
                   />
                 </div>
                 <div className="ml-3 text-sm">
@@ -221,7 +221,7 @@ const SignUpPage = () => {
           {/* Step 3: BVN Verification */}
           {currentStep === 3 && (
             <div className="space-y-4">
-              <div className="bg-purple-50 p-4 rounded-lg border border-purple-100">
+              <div className="bg-purple-50 dark:bg-gray-900 dark:text-white p-4 rounded-lg border border-purple-100">
                 <h3 className="font-medium text-green-800 mb-2">Secure BVN Verification</h3>
                 <p className="text-sm text-green-600">Your BVN helps us verify your identity and protect your account.</p>
               </div>
@@ -230,7 +230,7 @@ const SignUpPage = () => {
                 <label className="block text-sm font-medium text-gray-700 mb-1">Bank Verification Number (BVN)</label>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                    <FaNairaSign className="text-gray-400" />
+                    
                   </div>
                   <input
                     type="text"
@@ -240,14 +240,14 @@ const SignUpPage = () => {
                     required
                     maxLength={11}
                     pattern="\d{11}"
-                    className="pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
+                    className="dark:bg-gray-900 dark:text-white pl-10 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500"
                     placeholder="12345678901"
                   />
                 </div>
                 <p className="text-xs text-gray-500 mt-1">11-digit number from your bank</p>
               </div>
 
-              <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-100 mt-4">
+              <div className="dark:bg-gray-900 dark:text-white bg-yellow-50 p-4 rounded-lg border border-yellow-100 mt-4">
                 <p className="text-sm text-yellow-700">We only verify your identity and don't store your BVN details.</p>
               </div>
             </div>
@@ -271,7 +271,7 @@ const SignUpPage = () => {
               <button
                 type="button"
                 onClick={nextStep}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg flex items-center"
+                className="px-4 py-2 dark:bg-gray-900 dark:text-white bg-green-600 text-white rounded-lg flex items-center"
                 disabled={currentStep === 1 && (!formData.fullName || !formData.email || !formData.phone)}
               >
                 Next <FiArrowRight className="ml-2" />
@@ -279,7 +279,7 @@ const SignUpPage = () => {
             ) : (
               <button
                 type="submit"
-                className="px-4 py-2 bg-green-600 text-white rounded-lg w-full"
+                className="px-4  py-2 dark:bg-gray-900 dark:text-white bg-green-600 text-white rounded-lg w-full"
                 disabled={!acceptTerms || !formData.bvn || formData.bvn.length !== 11}
               >
                 Complete Sign Up

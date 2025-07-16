@@ -3,6 +3,7 @@ import {Link} from 'react-router-dom'
 import { FiArrowUpRight, FiArrowDownLeft, FiCreditCard, FiPlus, FiRefreshCw, FiSearch } from 'react-icons/fi';
 import WithdrawalPage from './withdrawal';
 import AddMoneyPage from './addmoney';
+import Userdashheader from '../component/userdashheader';
 
 const WalletPage = () => {
   const [activeTab, setActiveTab] = useState('transactions');
@@ -24,9 +25,14 @@ const WalletPage = () => {
   ];
 
   return (
-    <div className="p-4 md:p-6 ">
+    <div className=' mt-14  dark:bg-gray-900 dark:text-white '>
+        <div className='absolute left-0'>
+        <Userdashheader />
+        </div>
+        <div className="p-4 md:p-6 ">
+      
       {/* Header */}
-      <div className="flex justify-between items-center mb-6">
+      <div className="flex justify-between items-center mb-6 ">
         <h1 className="sm:text-2xl text-1xl font-bold text-gray-800">My Wallet</h1>
         <button 
           onClick={() => setBalanceVisible(!balanceVisible)}
@@ -37,7 +43,7 @@ const WalletPage = () => {
       </div>
       
       {/* Balance Card */}
-      <div className="bg-gradient-to-r bg-green-600 text-white p-6 rounded-sm shadow-lg mb-6 ">
+      <div className="bg-gradient-to-r  bg-green-600   dark:bg-gray-800 dark:text-white text-white p-6 rounded-sm shadow-lg mb-6 ">
         <p className="text-purple-100 mb-1">Total Balance</p>
         <div className="flex items-center justify-between">
           <h2 className="text-3xl font-bold">
@@ -77,12 +83,12 @@ const WalletPage = () => {
       </div>
       
       {/* Search Bar */}
-      <div className="relative mb-6">
+      <div className="relative mb-6 ">
         <FiSearch className="absolute left-3 top-3.5 text-gray-400" />
         <input
           type="text"
           placeholder="Search transactions..."
-          className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none"
+          className="w-full pl-10 pr-4 py-2.5 dark:bg-gray-800 dark:text-white border  rounded-sm focus:ring-2 focus:ring-green-500 focus:border-green-500 outline-none"
         />
       </div>
       
@@ -90,7 +96,7 @@ const WalletPage = () => {
       {activeTab === 'transactions' && (
         <div className="space-y-4">
           {transactions.map((txn) => (
-            <div key={txn.id} className="bg-white p-4 rounded-xl shadow-sm flex justify-between items-center">
+            <div key={txn.id} className="bg-white p-4 rounded-xl shadow-sm flex justify-between items-center dark:bg-gray-800 dark:text-white">
               <div className="flex items-center space-x-3">
                 <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
                   txn.type === 'deposit' ? 'bg-green-100 text-green-600' : 
@@ -126,7 +132,7 @@ const WalletPage = () => {
         <div className="space-y-4">
           {/* Virtual Cards */}
           {virtualCards.map((card) => (
-            <div key={card.id} className="bg-gradient-to-r bg-red-600 text-white p-5 rounded-sm shadow-lg">
+            <div key={card.id} className="bg-gradient-to-r dark:bg-gray-800  dark:text-white bg-red-600 text-white p-5 rounded-sm shadow-lg">
               <div className="flex justify-between items-start">
                 <div>
                   <p className="text-xs opacity-80 mb-1">Virtual Card</p>
@@ -135,17 +141,17 @@ const WalletPage = () => {
                 </div>
                 <button 
                   className={`px-3 py-1 rounded-full text-xs font-bold ${
-                    card.frozen ? 'bg-gray-300 text-blue-800' : 'bg-white text-blue-800'
+                    card.frozen ? 'bg-gray-300 text-blue-800' : 'bg-white dark:bg-gray-900 dark:text-white text-blue-800'
                   }`}
                 >
                   {card.frozen ? 'Frozen' : 'Active'}
                 </button>
               </div>
               <div className="flex space-x-3 mt-6">
-                <button className="flex-1 bg-white bg-opacity-10 hover:bg-opacity-20 backdrop-blur-sm py-2 rounded-lg text-sm">
+                <button className="flex-1 bg-white dark:bg-gray-900 dark:text-white bg-opacity-10 hover:bg-opacity-20 backdrop-blur-sm py-2 rounded-lg text-sm">
                   {card.frozen ? 'Unfreeze' : 'Freeze'}
                 </button>
-                <button className="flex-1 bg-white bg-opacity-10 hover:bg-opacity-20 backdrop-blur-sm py-2 rounded-lg text-sm">
+                <button className="flex-1 bg-white dark:bg-gray-900 dark:text-white bg-opacity-10 hover:bg-opacity-20 backdrop-blur-sm py-2 rounded-lg text-sm">
                   Details
                 </button>
               </div>
@@ -161,7 +167,7 @@ const WalletPage = () => {
           </button>
           
           {/* Card Controls */}
-          <div className="bg-white p-5 rounded-xl shadow-sm mt-6">
+          <div className="bg-white dark:bg-gray-900 dark:text-white p-5 rounded-xl shadow-sm mt-6">
             <h3 className="font-bold text-lg mb-4">Card Settings</h3>
             <div className="space-y-4">
               <div className="flex justify-between items-center">
@@ -201,6 +207,7 @@ const WalletPage = () => {
         {data == 3 && <AddMoneyPage/>}
       </section>
       
+    </div>
     </div>
   );
 };
